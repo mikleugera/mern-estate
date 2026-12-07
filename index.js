@@ -5,6 +5,7 @@ import process from 'node:process';
 import AuthRouter from './routes/auth.route.js';
 import ListingRouter from './routes/listing.route.js';
 import UserRouter from './routes/user.route.js';
+import path from 'path';
 
 process.loadEnvFile();
 
@@ -16,6 +17,7 @@ mongoose.connect(process.env.MONGODB_URI).then(() => {
     }   
 })
 
+const __dirname = path.resolve();
 const app = express();
 
 app.use(express.json());
@@ -27,6 +29,12 @@ app.listen(3000, () => {
 app.use('/api/user', UserRouter)
 app.use('/api/auth', AuthRouter)
 app.use('/api/listing', ListingRouter)
+
+app.use(express.static(path.join(__dirname, '/client/dist')))
+
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'client', 'dist', 'index.html'))
+})
 
 app.use((err, req, res, next) => {
     const statusCode = err.statusCode || 500;
