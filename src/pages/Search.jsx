@@ -171,7 +171,7 @@ export const Search = () => {
         </div>
         <div className="flex-1">
             <h6 className="text-3xl font-semibold border-b p-3 text-slate-700 text-left">Listing results:</h6>
-            <div className="p-7 flex gap-4">
+            <div className="p-7 flex flex-wrap gap-4">
                 {!listings.length && !loading && <p className="text-xl text-slate-700 text-center w-full">No listings found!</p>}
                 {loading && <p className="text-xl text-slate-700 text-center w-full">Loading...</p>}
                 {!loading && listings && listings.map((listing) => (
